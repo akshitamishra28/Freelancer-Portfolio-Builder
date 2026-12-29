@@ -1,265 +1,272 @@
 # Freelancer Portfolio Builder
 
-A clean, modern, and beginner-friendly **Full Stack Development (FSD)** mini-project that lets freelancers register, log in, manage their profile, skills, and projects from a private admin dashboard, and showcase their work on a dynamic public portfolio page.
+## 1. Project Introduction
 
----
+The **Freelancer Portfolio Builder** is a full-stack web application developed as a Full Stack Development (FSD) project. It allows freelancers to create, manage and showcase their professional portfolios online.
 
-## Tech Stack
+Users can register and log in to the application, manage their personal information, add skills, and maintain their projects through a dashboard. The application also provides a public portfolio page where visitors can view the freelancer's professional details and work.
 
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React.js, Vite, HTML5, Vanilla CSS, JavaScript, React Router |
-| **Backend** | Node.js, Express.js |
-| **Database** | MongoDB Atlas (Official MongoDB Node.js Driver) |
-| **Authentication** | `bcryptjs` (password hashing) + JSON Web Tokens (`jsonwebtoken`) |
+## 2. Project Objectives
 
-> No complex frameworks (Next.js, Redux, TypeScript, Tailwind, Docker, GraphQL, or Mongoose) are used — making the code easy to read, run, and explain during a college viva.
+The main objectives of this project are:
 
----
+- To develop a user-friendly portfolio management platform.
+- To provide secure user registration and login functionality.
+- To allow freelancers to manage their personal profiles.
+- To provide options to add, edit, view and delete projects.
+- To manage skills and their proficiency levels.
+- To store user information using MongoDB.
+- To understand frontend and backend integration.
+- To implement REST APIs using Express.js.
+- To understand CRUD operations in a real-world application.
 
-## Key Features
+## 3. Technologies Used
 
-- **Public Portfolio Page (`/`)**
-  - Responsive navigation bar
-  - Gradient Hero section with freelancer name, profession, portrait, and live counts
-  - About Me section with email and location
-  - Skills section with categories and proficiency bars
-  - Featured Projects section with preview images, tech tags, and links
-  - Contact section with direct email button and one-click Copy Email
-  - Professional footer
-- **Authentication System**
-  - Signup page with validation, password match check, duplicate email prevention, and `bcryptjs` hashing
-  - Login page with credential verification and JWT token generation
-  - Protected dashboard routes (unauthorized users are redirected to `/login`)
-  - Protected backend APIs with Express JWT middleware
-  - Logout functionality
-- **Admin Dashboard (`/dashboard`)**
-  - **Overview:** Welcome message, total projects count, total skills count, profile completion %, shareable public URL, and recent projects
-  - **Profile Management:** Edit name, profession, contact email, location, profile image URL, and About Me bio
-  - **Project Management (Full CRUD):** Add, view, search, edit, and delete projects (title, description, technologies, image URL, project link)
-  - **Skills Management (Full CRUD):** Add, view, edit, and delete skills (name, category, proficiency level)
+The following technologies are used in this project:
 
----
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure of web pages |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application functionality |
+| React.js | Frontend development |
+| Vite | Frontend development server |
+| Node.js | Backend runtime environment |
+| Express.js | Backend API development |
+| MongoDB Atlas | Cloud database |
+| MongoDB Node.js Driver | Database connectivity and operations |
+| bcryptjs | Password hashing |
+| JSON Web Token (JWT) | User authentication |
+| React Router | Frontend navigation |
 
-## Project Folder Structure
+## 4. Project Features
+
+### User Authentication
+- User registration and login.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected dashboard routes.
+- Logout functionality.
+
+### Profile Management
+- Update name and profession.
+- Update email and location.
+- Add profile image and biography.
+
+### Project Management
+- Add new projects.
+- View saved projects.
+- Edit project information.
+- Delete projects.
+
+### Skills Management
+- Add new skills.
+- Select skill categories.
+- Set proficiency levels.
+- Edit and delete skills.
+
+### Public Portfolio
+- Display freelancer information.
+- Showcase skills and projects.
+- Provide contact information.
+- Responsive user interface.
+
+## 5. Project Folder Structure
 
 ```text
 Freelancer-Portfolio-Builder/
-├── client/                     # React + Vite frontend
+│
+├── client/
 │   ├── public/
-│   │   └── images/             # Sample portfolio avatar & project preview images
+│   │   └── images/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Icons.jsx
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── ProtectedRoute.jsx
-│   │   │   └── Sidebar.jsx
 │   │   ├── pages/
-│   │   │   ├── DashboardPage.jsx
-│   │   │   ├── LoginPage.jsx
-│   │   │   ├── PortfolioPage.jsx
-│   │   │   └── SignupPage.jsx
-│   │   ├── api.js              # Fetch helper with JWT header
-│   │   ├── App.jsx             # App routes & session check
-│   │   ├── main.jsx            # Entry point
-│   │   └── style.css           # Complete responsive styling
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── style.css
 │   ├── index.html
-│   ├── vite.config.js          # Proxies /api to backend port 5000
+│   ├── vite.config.js
 │   └── package.json
-├── server/                     # Node.js + Express backend
-│   ├── server.js               # REST API, auth middleware, MongoDB connection
-│   ├── seed.js                 # Optional demo portfolio seeder
+│
+├── server/
+│   ├── server.js
+│   ├── seed.js
 │   └── package.json
-├── .env.example                # Environment variable template
+│
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
----
+## 6. Dependencies Used
 
-## Step-by-Step Setup Guide
+### Frontend Dependencies
 
-### 1. Extract the ZIP File
-1. Right-click **`Freelancer-Portfolio-Builder.zip`** and extract it to a folder (for example, `Desktop/Freelancer-Portfolio-Builder`).
-2. Open the extracted folder in **VS Code**.
+- React
+- React DOM
+- React Router DOM
+- Vite
 
-### 2. Prerequisites
-Make sure **Node.js (v18 or newer)** is installed. Verify in your terminal:
+### Backend Dependencies
+
+- Express
+- MongoDB
+- CORS
+- bcryptjs
+- jsonwebtoken
+- dotenv
+
+Development dependencies are managed through the respective `package.json` files.
+
+## 7. Installation Instructions
+
+### Step 1: Install Node.js
+
+Download and install Node.js from:
+
+https://nodejs.org/
+
+Verify the installation:
+
 ```bash
 node -v
 npm -v
 ```
 
-### 3. Install Dependencies
-Open **two terminals** (or run sequentially):
+### Step 2: Download the Project
 
-**Backend dependencies:**
+Clone the GitHub repository:
+
+```bash
+git clone https://github.com/akshitamishra28/Freelancer-Portfolio-Builder.git
+```
+
+Open the project folder:
+
+```bash
+cd Freelancer-Portfolio-Builder
+```
+
+### Step 3: Install Backend Dependencies
+
+Navigate to the server folder:
+
 ```bash
 cd server
 npm install
 ```
 
-**Frontend dependencies:**
+### Step 4: Install Frontend Dependencies
+
+Open another terminal in the project folder:
+
 ```bash
 cd client
 npm install
 ```
 
-### 4. Create a Free MongoDB Atlas Database
-1. Go to [https://www.mongodb.com/atlas](https://www.mongodb.com/atlas) and create a free account.
-2. Click **Build a Database** → choose the **M0 Free** tier → click **Create Deployment**.
-3. Under **Database Access**, create a database user (save the **username** and **password**).
-4. Under **Network Access**, click **Add IP Address** → select **Allow Access from Anywhere (`0.0.0.0/0`)** for development testing → click **Confirm**.
-5. Go to **Database** → click **Connect** → choose **Drivers (Node.js)** → copy the connection string.
-   It looks like:
-   ```text
-   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/freelancer_portfolio?retryWrites=true&w=majority
-   ```
-   Replace `<username>` and `<password>` with your database user credentials (and make sure the database name `freelancer_portfolio` is before `?retryWrites=true`).
+### Step 5: Configure MongoDB Atlas
 
-### 5. Configure the `.env` File
-1. In the **root folder** (`Freelancer-Portfolio-Builder/`), copy `.env.example` and rename the copy to `.env`.
-   - On Windows PowerShell: `copy .env.example .env`
-   - On macOS/Linux: `cp .env.example .env`
-2. Open `.env` and fill in your real values:
-   ```env
-   MONGODB_URI=YOUR_MONGODB_CONNECTION_STRING
+1. Create an account on MongoDB Atlas.
+2. Create a database deployment.
+3. Create a database user.
+4. Configure Network Access.
+5. Copy the MongoDB connection string.
+
+### Step 6: Configure Environment Variables
+
+Create a `.env` file in the project root by copying `.env.example`.
+
+For Windows PowerShell:
+
+```powershell
+copy .env.example .env
+```
+
+Add your own private configuration in the local `.env` file:
+
+```env
+MONGODB_URI=YOUR_MONGODB_CONNECTION_STRING
 JWT_SECRET=YOUR_PRIVATE_RANDOM_SECRET
 PORT=5000
 CLIENT_URL=http://localhost:5173
-   ```
-   > **Never share or commit your `.env` file.** It is already ignored in `.gitignore`.
+```
 
-### 6. (Optional) Seed Demo Portfolio Data
-To populate the public homepage with a realistic sample freelancer profile (**Aarav Mehta** with **4 projects** and **8 skills**):
+**Note:** Never upload or share the actual `.env` file. Keep real credentials private. The `.env.example` file should contain placeholders only.
+
+## 8. Steps to Execute the Project
+
+The frontend and backend must run in separate terminals.
+
+### Step 1: Start the Backend
+
+Open the terminal and navigate to the server folder:
+
 ```bash
 cd server
-npm run seed
-```
-> **Security Note:** For safety, the seeded demo user receives a randomly generated password that is never printed or hardcoded. To log in to the Admin Dashboard, register your own account on the **Signup** page.
-
-### 7. Start the Backend Server
-In your first terminal inside `server/`:
-```bash
 npm start
 ```
-(Or use `npm run dev` on Node 18+/22+ to auto-restart on file changes.)
 
-You should see:
-```text
-Connected to MongoDB database: freelancer_portfolio
-Server running on http://localhost:5000
-```
+The backend server runs at:
 
-### 8. Start the React Frontend
-In your second terminal inside `client/`:
+`http://localhost:5000`
+
+### Step 2: Start the Frontend
+
+Open another terminal and navigate to the client folder:
+
 ```bash
+cd client
 npm run dev
 ```
-Open your browser and visit:
-```text
-http://localhost:5173
-```
 
----
+The frontend development server runs at:
 
-## How to Use & Test the App
+`http://localhost:5173`
 
-### Register a New Account
-1. Click **Build Yours** (or visit `http://localhost:5173/signup`).
-2. Enter your **Full Name**, **Email Address**, **Password** (min 6 characters), and **Confirm Password**.
-3. Click **Create Account**. Your password is hashed using `bcryptjs` and saved in the `users` collection in MongoDB, and you are redirected to `/dashboard`.
+### Step 3: Open the Application
 
-### Log In & Logout
-1. Click **Sign out** in the dashboard sidebar to clear your JWT token.
-2. Try opening `http://localhost:5173/dashboard` while logged out — you will automatically be redirected to `/login`.
-3. Log back in with your registered email and password.
+Open the browser and visit:
 
-### Test CRUD Operations
-1. **Profile Management (`PUT /api/profile`):**
-   - Go to **Profile** in the sidebar.
-   - Update your name, profession, contact email, location, profile image URL, and bio.
-   - Click **Save Profile** and verify the success toast.
-2. **Project Management (`POST`, `GET`, `PUT`, `DELETE /api/projects`):**
-   - Go to **Projects** → click **Add Project**.
-   - Enter Title, Description, comma-separated Technologies (e.g., `React, Node.js, MongoDB`), optional Image URL (e.g., `/images/project-ecommerce.jpg`), and optional Project Link.
-   - Edit an existing project using the pencil icon.
-   - Delete a project using the trash icon and confirm.
-3. **Skills Management (`POST`, `GET`, `PUT`, `DELETE /api/skills`):**
-   - Go to **Skills** → enter a Skill Name, choose Category & Level → click **Add Skill**.
-   - Click the pencil icon on a skill row to edit and click **Update Skill**.
-   - Click the trash icon to delete a skill.
-4. **View Live Public Portfolio:**
-   - Click **View My Portfolio** in the sidebar or top bar (opens `/portfolio/<your-user-id>`).
-   - Every change you save in the dashboard appears immediately from MongoDB!
+`http://localhost:5173`
 
----
+Register an account, log in and start managing your freelancer portfolio.
 
-## REST API Reference
+## 9. Database Description
 
-### Authentication APIs
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `POST` | `/api/auth/signup` | Public | Register a new user & create default profile |
-| `POST` | `/api/auth/login` | Public | Verify credentials & return JWT |
-| `GET` | `/api/auth/me` | Protected | Return currently authenticated user |
+MongoDB Atlas is used to store application data.
 
-### Profile APIs
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/profile` | Protected | Get logged-in user's profile |
-| `PUT` | `/api/profile` | Protected | Update logged-in user's profile |
+The project uses the following collections:
 
-### Project APIs
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/projects` | Protected | List logged-in user's projects |
-| `POST` | `/api/projects` | Protected | Create a new project |
-| `PUT` | `/api/projects/:id` | Protected | Update owned project by ID |
-| `DELETE` | `/api/projects/:id` | Protected | Delete owned project by ID |
+| Collection | Description |
+|---|---|
+| users | Stores user account information and hashed passwords |
+| profiles | Stores freelancer profile details |
+| projects | Stores project information |
+| skills | Stores user skills and proficiency levels |
 
-### Skills APIs
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/skills` | Protected | List logged-in user's skills |
-| `POST` | `/api/skills` | Protected | Add a new skill |
-| `PUT` | `/api/skills/:id` | Protected | Update owned skill by ID |
-| `DELETE` | `/api/skills/:id` | Protected | Delete owned skill by ID |
+## 10. REST API Endpoints
 
-### Public Portfolio & Health APIs
-| Method | Endpoint | Access | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/public/portfolio` | Public | Load featured/demo public portfolio (no passwords) |
-| `GET` | `/api/public/portfolio/:userId` | Public | Load a specific user's public portfolio |
-| `GET` | `/api/health` | Public | Check backend & database status |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/auth/signup | Register a user |
+| POST | /api/auth/login | Login user |
+| GET | /api/auth/me | Get authenticated user |
+| GET | /api/profile | Get profile |
+| PUT | /api/profile | Update profile |
+| GET | /api/projects | Get projects |
+| POST | /api/projects | Add project |
+| PUT | /api/projects/:id | Update project |
+| DELETE | /api/projects/:id | Delete project |
+| GET | /api/skills | Get skills |
+| POST | /api/skills | Add skill |
+| PUT | /api/skills/:id | Update skill |
+| DELETE | /api/skills/:id | Delete skill |
 
----
+## 11. Conclusion
 
-## MongoDB Collections
+The Freelancer Portfolio Builder is a full-stack web application that provides freelancers with an easy way to create and manage their professional portfolios.
 
-| Collection | Purpose | Relationship |
-| --- | --- | --- |
-| `users` | Account credentials (`fullName`, `email`, hashed `password`) | Primary user `_id` |
-| `profiles` | Public bio, profession, contact email, location, avatar URL | Linked via `userId` (unique) |
-| `projects` | Project title, description, technologies array, image URL, link | Linked via `userId` |
-| `skills` | Skill name, category, proficiency level | Linked via `userId` |
-
----
-
-## Quick Viva Explanation Points
-
-1. **Why Vite + React?** Fast dev server, modular reusable components (`Navbar`, `Sidebar`, `Footer`, `ProtectedRoute`), and clean state management using `useState` and `useEffect`.
-2. **How does authentication work?** Passwords are never saved in plain text — `bcryptjs` hashes them with 10 salt rounds. On login, the server verifies the hash and signs a JWT containing `userId` and `email`. Protected routes require `Authorization: Bearer <token>`.
-3. **How is user data isolated?** Every query in `/api/profile`, `/api/projects`, and `/api/skills` filters by `userId: req.user.userId` from the verified JWT token, so one user cannot edit or delete another user's records.
-4. **How do frontend and backend communicate?** React calls REST APIs using `fetch` inside `client/src/api.js`. During development, `vite.config.js` proxies `/api` requests to `http://localhost:5000`.
-5. **Why the official MongoDB driver?** Directly demonstrates MongoDB collections, `ObjectId`, `findOne`, `insertOne`, `findOneAndUpdate`, `deleteOne`, and indexes without ORM abstraction.
-
----
-
-## Troubleshooting
-
-- **`MONGODB_URI is missing`:** Make sure `.env` is in `Freelancer-Portfolio-Builder/` (or `server/`) and not still named `.env.example`.
-- **MongoDB connection timeout:** Check that your Atlas **Network Access** includes `0.0.0.0/0` (or your current IP) and your username/password have no unescaped special characters.
-- **`Unable to connect to the server`:** Confirm the backend terminal (`node server.js`) is running on port `5000`.
-- **Empty public portfolio message:** Run `npm run seed` inside `server/`, or sign up and add your own profile, skills, and projects.
+This project helped in understanding frontend development, backend development, database connectivity, REST API integration, authentication and CRUD operations using modern web technologies.
